@@ -172,9 +172,10 @@ export function ExtraTools() {
         <span className="w-fit rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 dark:bg-slate-800 dark:text-pink-300">Free browser tools</span>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {categories.map((c,i)=><button key={c.id} type="button" onClick={()=>{setActive(c.id);setStatus("");document.getElementById("tool-workspace")?.scrollIntoView({behavior:"smooth",block:"start"});}} className={`group rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md ${active===c.id?"border-brand-400 bg-brand-50/70 dark:bg-slate-800":"border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"}`}>
-          <div className="flex items-center justify-between"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-lg font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-100">{c.icon}</span><span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{c.count}</span></div>
-          <h3 className="mt-3 text-sm font-bold text-slate-900 dark:text-white">{c.name}</h3><p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{c.description}</p>
+        {categories.map((c,i)=><button key={c.id} type="button" onClick={()=>{setActive(c.id);setStatus("");document.getElementById("tool-workspace")?.scrollIntoView({behavior:"smooth",block:"start"});}} className={`group rounded-2xl border p-3 text-left transition hover:-translate-y-1 hover:shadow-md ${active===c.id?"border-brand-400 bg-brand-50/70 dark:bg-slate-800":"border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"}`}>
+          <div className={`tool-art tool-art-${c.id}`} aria-hidden="true"><span>{({"pdf":"▤","image":"▧","developer":"{ }","utilities":"⌁","design":"✳","files":"▱","business":"▦","text":"T","media":"▶"} as Record<Category,string>)[c.id]}</span></div>
+          <div className="mt-3 flex items-center justify-between gap-2"><h3 className="text-sm font-extrabold text-slate-900 dark:text-white">{c.name}</h3><span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{c.count}</span></div>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{c.description}</p>
         </button>)}
       </div>
       <div id="tool-workspace" className="mt-7 scroll-mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
