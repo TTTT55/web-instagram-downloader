@@ -77,6 +77,7 @@ export function ExtraTools() {
   const [format, setFormat] = useState("image/jpeg");
   const [text, setText] = useState("");
   const [pdfText, setPdfText] = useState("QuickVideoSaver\n\nWrite your document here...");
+  const [pdfFiles, setPdfFiles] = useState<File[]>([]);
   const [json, setJson] = useState('{\n  "hello": "world"\n}');
   const [devOutput, setDevOutput] = useState("");
   const [unitValue, setUnitValue] = useState("1");
@@ -139,13 +140,13 @@ export function ExtraTools() {
   async function mergePdfs() {
     if (pdfFiles.length < 2) { setStatus("Choose at least two PDF files to merge."); return; }
     setBusy(true); setStatus("");
-    try { const merged = await PDFDocument.create(); for (const file of pdfFiles) { const source = await PDFDocument.load(await file.arrayBuffer()); const pages = await merged.copyPages(source, source.getPageIndices()); pages.forEach(page => merged.addPage(page)); } const bytes = await merged.save(); saveBlob(new Blob([bytes], { type: "application/pdf" }), "quickvideosaver-merged.pdf"); setStatus(`Merged ${pdfFiles.length} PDF files successfully.`); } catch (e) { setStatus(e instanceof Error ? e.message : "Could not merge these PDFs."); } finally { setBusy(false); }
+    try { const merged = await PDFDocument.create(); for (const file of pdfFiles) { const source = await PDFDocument.load(await file.arrayBuffer()); const pages = await merged.copyPages(source, source.getPageIndices()); pages.forEach(page => merged.addPage(page)); } const bytes = await merged.save(); saveBlob(new Blob([bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer], { type: "application/pdf" }), "quickvideosaver-merged.pdf"); setStatus(`Merged ${pdfFiles.length} PDF files successfully.`); } catch (e) { setStatus(e instanceof Error ? e.message : "Could not merge these PDFs."); } finally { setBusy(false); }
   }
 
   async function splitPdf() {
     if (!pdfFiles[0]) { setStatus("Choose a PDF file first."); return; }
     setBusy(true); setStatus("");
-    try { const source = await PDFDocument.load(await pdfFiles[0].arrayBuffer()); if (source.getPageCount() < 2) { setStatus("This PDF has only one page."); return; } for (let i=0; i<source.getPageCount(); i++) { const part = await PDFDocument.create(); const [page] = await part.copyPages(source,[i]); part.addPage(page); const bytes=await part.save(); saveBlob(new Blob([bytes],{type:"application/pdf"}), `page-${i+1}.pdf`); } setStatus(`Exported ${source.getPageCount()} individual pages.`); } catch(e) { setStatus(e instanceof Error ? e.message : "Could not split this PDF."); } finally { setBusy(false); }
+    try { const source = await PDFDocument.load(await pdfFiles[0].arrayBuffer()); if (source.getPageCount() < 2) { setStatus("This PDF has only one page."); return; } for (let i=0; i<source.getPageCount(); i++) { const part = await PDFDocument.create(); const [page] = await part.copyPages(source,[i]); part.addPage(page); const bytes=await part.save(); saveBlob(new Blob([bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer],{type:"application/pdf"}), `page-${i+1}.pdf`); } setStatus(`Exported ${source.getPageCount()} individual pages.`); } catch(e) { setStatus(e instanceof Error ? e.message : "Could not split this PDF."); } finally { setBusy(false); }
   }
 
   async function makePdf() {
