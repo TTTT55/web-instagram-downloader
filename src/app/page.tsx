@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/ToolPage";
 import { ExtraTools } from "@/components/ExtraTools";
+import { LocalToolbox } from "@/components/LocalToolbox";
 import { TOOLS } from "@/lib/site";
 
 const tool = TOOLS.video;
@@ -16,6 +17,7 @@ export default function HomePage() {
   return (
     <>
       <ExtraTools />
+      <LocalToolbox />
       <ToolPage tool={tool} />
     </>
   );
