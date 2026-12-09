@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <ToolPage tool={tool} />
       <ExtraTools />
+      <ToolPage tool={tool} />
     </>
   );
 }
