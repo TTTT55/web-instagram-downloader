@@ -168,7 +168,7 @@ export function ExtraTools() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14" id="more-tools">
       <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div><p className="text-xs font-bold uppercase tracking-[.18em] text-brand-600">Explore QuickVideoSaver</p><h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">More than an Instagram downloader.</h2><p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">A growing collection of free online tools for documents, code, design, files and everyday work.</p></div>
+        <div><p className="text-xs font-bold uppercase tracking-[.18em] text-brand-600">Explore QuickVideoSaver</p><h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">More than a video downloader.</h2><p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">A growing collection of free online tools for documents, code, design, files and everyday work.</p></div>
         <span className="w-fit rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 dark:bg-slate-800 dark:text-pink-300">Free browser tools</span>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
